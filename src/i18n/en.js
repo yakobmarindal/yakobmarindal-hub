@@ -8,7 +8,6 @@ export const EN_DICTIONARY = deepFreeze({
   },
   header: {
     studioLabel: 'OBSIDIAN EDITORIAL STUDIO',
-    preDeployBadge: 'Local Build · Not Deployed',
     themeToLight: 'Light Theme',
     themeToDark: 'Dark Theme',
     languageLabel: 'Language',
@@ -32,7 +31,7 @@ export const EN_DICTIONARY = deepFreeze({
     eyebrow: 'OPEN-SCIENCE DIGITAL PSYCHOLOGY LAB & PORTFOLIO HUB',
     summary:
       'A unified open-science portfolio gateway bringing together three zero-tracking psychology web applications, three permanent Zenodo software DOI archives, an ORCID researcher identity, and a deterministic APA 7 & BibTeX citation studio.',
-    targetUrlLabel: 'Canonical target URL (not yet deployed):',
+    archiveStatusBadge: 'Three Research Applications · v1.0.0 Archived on Zenodo',
     orcidBadgeLabel: 'ORCID iD',
     orcidMetaNote: 'Public ORCID record lists Bachelor of Psychology (S1 — In Progress) & 3 software works.',
     githubButton: 'GitHub Profile',
@@ -194,7 +193,7 @@ export const EN_DICTIONARY = deepFreeze({
         title: 'Integrated Portfolio Hub (This Project)',
         status: 'in-progress',
         detail:
-          'Unifies researcher identity, three applications, Zenodo DOIs, APA 7/BibTeX citation engine, and privacy-ethics transparency inside this hub repository (not yet deployed).'
+          'Unifies researcher identity, three applications, Zenodo DOIs, APA 7/BibTeX citation engine, and privacy-ethics transparency inside the OBSIDIAN EDITORIAL STUDIO interface.'
       },
       {
         stage: 'Stage 3',
@@ -219,17 +218,21 @@ export const EN_DICTIONARY = deepFreeze({
   footer: {
     zeroTrackingNote:
       'Zero-Tracking Architecture: no trackers, no persistent browser storage, no automatic network requests.',
-    deploymentNote:
-      'Hub Status: Local development build (not yet deployed to production target).',
+    archiveNote:
+      'Software Archives: Three Research Applications · v1.0.0 Archived on Zenodo.',
     licensePrefix: 'License',
-    targetRepoLabel: 'Target Hub Repository',
-    targetUrlLabel: 'Target Hub URL',
+    hubRepoLabel: 'Hub Repository',
+    hubUrlLabel: 'Canonical Hub URL',
     printCta: 'Print A4 PDF Summary'
   },
   print: {
     documentTitle: 'OPEN-SCIENCE RESEARCH PORTFOLIO EXECUTIVE SUMMARY — YAKOBMARINDAL-HUB',
     documentSubtitle: 'Open-Science Digital Psychology Lab & Portfolio Hub · A4 Print Summary',
-    statusNote: 'Hub Status: Local Build (Not Deployed) · Canonical Catalog Data as of 2026-12-12',
+    statusNote: 'Three Research Applications · v1.0.0 Archived on Zenodo · Catalog 2026-12-12',
+    runtimeDepsShort: 'Runtime Deps',
+    hubLabel: 'Hub',
+    repoLabel: 'Repo',
+    svgAriaLabel: 'Conceptual flow from three applications to Zenodo archival and ORCID',
     researcherSection: 'Researcher Identity',
     metricsSection: 'Aggregate Catalog Metrics',
     catalogSection: 'Three Research Software Applications & Zenodo Archives',

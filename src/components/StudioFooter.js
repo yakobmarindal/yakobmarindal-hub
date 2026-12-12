@@ -50,11 +50,11 @@ export function renderStudioFooter({ doc, state, onPrint }) {
         ),
         el(doc, 'p', {
           className: 'footer-text',
-          text: `${t(lang, 'footer.targetUrlLabel')}: ${HUB_IDENTITY.targetUrl}`
+          text: `${t(lang, 'footer.hubUrlLabel')}: ${HUB_IDENTITY.targetUrl}`
         }),
         el(doc, 'p', {
           className: 'footer-text',
-          text: `${t(lang, 'footer.targetRepoLabel')}: ${HUB_IDENTITY.targetRepositoryUrl}`
+          text: `${t(lang, 'footer.hubRepoLabel')}: ${HUB_IDENTITY.targetRepositoryUrl}`
         })
       ),
       el(
@@ -63,7 +63,7 @@ export function renderStudioFooter({ doc, state, onPrint }) {
         { className: 'footer-col-governance' },
         el(doc, 'p', { className: 'footer-text', text: t(lang, 'footer.zeroTrackingNote') }),
         el(doc, 'p', { className: 'footer-text', text: t(lang, 'ethics.footerStatement') }),
-        el(doc, 'p', { className: 'footer-text', text: t(lang, 'footer.deploymentNote') }),
+        el(doc, 'p', { className: 'footer-text', text: t(lang, 'footer.archiveNote') }),
         el(
           doc,
           'button',

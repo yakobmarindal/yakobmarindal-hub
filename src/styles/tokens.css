@@ -55,8 +55,8 @@
   --accent-secondary-text: #92400E;
   --accent-secondary-soft: rgba(180, 83, 9, 0.1);
 
-  --status-completed: #047857;
-  --status-completed-soft: rgba(4, 120, 87, 0.1);
+  --status-completed: #065F46;
+  --status-completed-soft: rgba(6, 95, 70, 0.1);
   --status-progress: #1D4ED8;
   --status-progress-soft: rgba(29, 78, 216, 0.1);
   --status-planned: #92400E;

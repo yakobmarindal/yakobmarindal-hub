@@ -1,5 +1,4 @@
 import {
-  HUB_IDENTITY,
   RESEARCHER_PROFILE,
   computeEcosystemMetrics
 } from '../logic/portfolioCatalog.js';
@@ -37,10 +36,9 @@ export function renderHeroSection({ doc, state }) {
     el(
       doc,
       'div',
-      { className: 'status-banner' },
-      createIcon(doc, 'info'),
-      el(doc, 'span', { text: `${t(lang, 'header.preDeployBadge')} · ` }),
-      el(doc, 'span', { text: `${t(lang, 'hero.targetUrlLabel')} ${HUB_IDENTITY.targetUrl}` })
+      { className: 'status-banner', attrs: { 'data-archive-badge': 'true' } },
+      createIcon(doc, 'shield'),
+      el(doc, 'span', { text: t(lang, 'hero.archiveStatusBadge') })
     ),
     el(
       doc,

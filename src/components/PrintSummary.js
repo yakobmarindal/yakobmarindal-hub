@@ -8,34 +8,55 @@ import { buildApa7Citation } from '../logic/citationEngine.js';
 import { t } from '../i18n/i18n.js';
 import { el, svgEl } from './domHelpers.js';
 
-function createPrintFlowSvg(doc) {
+function createPrintFlowSvg(doc, lang) {
   const boxes = [
-    { x: 4, w: 120, title: '#1 Psikoedukasi', sub: '119 tes · 6 ref' },
-    { x: 144, w: 126, title: '#2 Regulasi Diri', sub: '97 tes · 11 ref' },
-    { x: 290, w: 126, title: '#3 Desain Riset', sub: '57 tes · 7 ref' },
-    { x: 436, w: 132, title: 'Arsip Terbuka', sub: 'MIT · v1.0.0' },
-    { x: 588, w: 148, title: 'Zenodo + ORCID', sub: '3 DOI · 0009-0004...' }
+    { x: 4, w: 124, title: `${t(lang, 'diagram.node1Tag')} ${t(lang, 'diagram.node1Title')}`, sub: t(lang, 'diagram.node1Sub') },
+    { x: 146, w: 126, title: `${t(lang, 'diagram.node2Tag')} ${t(lang, 'diagram.node2Title')}`, sub: t(lang, 'diagram.node2Sub') },
+    { x: 290, w: 126, title: `${t(lang, 'diagram.node3Tag')} ${t(lang, 'diagram.node3Title')}`, sub: t(lang, 'diagram.node3Sub') },
+    { x: 434, w: 138, title: t(lang, 'diagram.archivalTitle'), sub: 'MIT · v1.0.0' },
+    { x: 590, w: 146, title: t(lang, 'diagram.identityTitle'), sub: '3 DOI · 0009-0004...' }
   ];
-  const arrows = [124, 270, 416, 568];
+  const arrows = [128, 272, 416, 572];
 
   return svgEl(
     doc,
     'svg',
     {
+      class: 'print-flow-svg',
       viewBox: '0 0 740 54',
       width: '100%',
       height: '44',
       role: 'img',
-      'aria-label': 'Alur konseptual tiga aplikasi menuju arsip Zenodo dan ORCID'
+      'aria-label': t(lang, 'print.svgAriaLabel')
     },
+    svgEl(
+      doc,
+      'defs',
+      {},
+      svgEl(
+        doc,
+        'marker',
+        {
+          id: 'print-arrow-head',
+          viewBox: '0 0 10 10',
+          refX: '8',
+          refY: '5',
+          markerWidth: '5',
+          markerHeight: '5',
+          orient: 'auto-start-reverse'
+        },
+        svgEl(doc, 'path', { d: 'M 0 1 L 9 5 L 0 9 z', fill: '#334155' })
+      )
+    ),
     arrows.map((x) =>
       svgEl(doc, 'line', {
-        x1: x + 2,
+        x1: x + 1,
         y1: 27,
-        x2: x + 18,
+        x2: x + 15,
         y2: 27,
         stroke: '#334155',
-        'stroke-width': '1.5'
+        'stroke-width': '1.5',
+        'marker-end': 'url(#print-arrow-head)'
       })
     ),
     boxes.map((b) =>
@@ -126,7 +147,7 @@ export function renderPrintSummary({ doc, state }) {
     { val: String(metrics.apa7References), label: t(lang, 'projects.apa7Label') },
     { val: String(metrics.activeDoiReferences), label: t(lang, 'projects.activeDoiLabel') },
     { val: String(metrics.trackingServices), label: t(lang, 'metrics.trackersValueSuffix') },
-    { val: String(metrics.runtimeDependencies), label: 'Runtime Deps' }
+    { val: String(metrics.runtimeDependencies), label: t(lang, 'print.runtimeDepsShort') }
   ];
 
   const metricsSection = el(
@@ -226,7 +247,7 @@ export function renderPrintSummary({ doc, state }) {
     'div',
     { className: 'print-section' },
     el(doc, 'h3', { className: 'print-section-title', text: t(lang, 'print.architectureSection') }),
-    createPrintFlowSvg(doc),
+    createPrintFlowSvg(doc, lang),
     el(doc, 'p', { className: 'print-para', text: t(lang, 'print.architectureSummary') })
   );
 
@@ -246,7 +267,7 @@ export function renderPrintSummary({ doc, state }) {
       text: `${HUB_IDENTITY.license} License · ${HUB_IDENTITY.copyright}`
     }),
     el(doc, 'span', {
-      text: `Target Hub: ${HUB_IDENTITY.targetUrl} · Repo: ${HUB_IDENTITY.targetRepositoryUrl}`
+      text: `${t(lang, 'print.hubLabel')}: ${HUB_IDENTITY.targetUrl} · ${t(lang, 'print.repoLabel')}: ${HUB_IDENTITY.targetRepositoryUrl}`
     })
   );
 

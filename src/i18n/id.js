@@ -8,7 +8,6 @@ export const ID_DICTIONARY = deepFreeze({
   },
   header: {
     studioLabel: 'OBSIDIAN EDITORIAL STUDIO',
-    preDeployBadge: 'Build Lokal · Belum Deploy',
     themeToLight: 'Tema Terang',
     themeToDark: 'Tema Gelap',
     languageLabel: 'Bahasa',
@@ -32,7 +31,7 @@ export const ID_DICTIONARY = deepFreeze({
     eyebrow: 'OPEN-SCIENCE DIGITAL PSYCHOLOGY LAB & PORTFOLIO HUB',
     summary:
       'Gerbang portofolio riset terbuka satu pintu yang menghimpun tiga aplikasi web psikologi tanpa pelacak, tiga arsip perangkat lunak ber-DOI permanen di Zenodo, identitas akademik ORCID, serta mesin sitasi APA 7 dan BibTeX.',
-    targetUrlLabel: 'Alamat target kanonis (belum dideploy):',
+    archiveStatusBadge: 'Tiga Aplikasi Riset · v1.0.0 Diarsipkan di Zenodo',
     orcidBadgeLabel: 'ORCID iD',
     orcidMetaNote: 'Profil publik ORCID tercatat dengan pendidikan S1 Psikologi (berjalan) & 3 karya perangkat lunak.',
     githubButton: 'GitHub Profil',
@@ -194,7 +193,7 @@ export const ID_DICTIONARY = deepFreeze({
         title: 'Integrated Portfolio Hub (Proyek Ini)',
         status: 'in-progress',
         detail:
-          'Menyatukan profil peneliti, tiga aplikasi, DOI Zenodo, generator sitasi APA 7/BibTeX, dan transparansi privasi-etika dalam repositori hub ini (belum dideploy).'
+          'Menyatukan profil peneliti, tiga aplikasi, DOI Zenodo, generator sitasi APA 7/BibTeX, dan transparansi privasi-etika dalam antarmuka OBSIDIAN EDITORIAL STUDIO.'
       },
       {
         stage: 'Tahap 3',
@@ -219,17 +218,21 @@ export const ID_DICTIONARY = deepFreeze({
   footer: {
     zeroTrackingNote:
       'Arsitektur Zero-Tracking: tanpa pelacak, tanpa penyimpanan lokal persisten, tanpa permintaan jaringan otomatis.',
-    deploymentNote:
-      'Status Hub: Pengembangan lokal (belum dideploy ke target produksi).',
+    archiveNote:
+      'Arsip Perangkat Lunak: Tiga Aplikasi Riset · v1.0.0 Diarsipkan di Zenodo.',
     licensePrefix: 'Lisensi',
-    targetRepoLabel: 'Target Repositori Hub',
-    targetUrlLabel: 'Target URL Hub',
+    hubRepoLabel: 'Repositori Hub',
+    hubUrlLabel: 'URL Kanonis Hub',
     printCta: 'Cetak Ringkasan PDF A4'
   },
   print: {
     documentTitle: 'RINGKASAN EKSEKUTIF PORTOFOLIO RISET TERBUKA — YAKOBMARINDAL-HUB',
     documentSubtitle: 'Open-Science Digital Psychology Lab & Portfolio Hub · Ringkasan Cetak A4',
-    statusNote: 'Status Hub: Build Lokal (Belum Dideploy) · Semua Data Bersifat Kanonis per 2026-12-12',
+    statusNote: 'Tiga Aplikasi Riset · v1.0.0 Diarsipkan di Zenodo · Katalog 2026-12-12',
+    runtimeDepsShort: 'Dep. Runtime',
+    hubLabel: 'Hub',
+    repoLabel: 'Repo',
+    svgAriaLabel: 'Alur konseptual tiga aplikasi menuju arsip Zenodo dan ORCID',
     researcherSection: 'Identitas Peneliti',
     metricsSection: 'Ringkasan Metrik Katalog',
     catalogSection: 'Katalog Tiga Perangkat Lunak Riset & Arsip Zenodo',

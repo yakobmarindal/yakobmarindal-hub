@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createAppController } from '../src/logic/appController.js';
 import { mountApp } from '../src/app.js';
+import { createMotionFx } from '../src/components/motionFx.js';
 import { createMockDocument } from './helpers/mockDom.js';
 
 function createHarness({ clipboard = true, share = true, execCommandResult = true } = {}) {
@@ -155,4 +156,74 @@ test('citation copy button and share panel operate interactively without automat
 
   root.querySelector('[data-action="close-share"]').click();
   assert.equal(root.querySelector('[role="dialog"]'), null);
+});
+
+test('public UI and Print Summary render accurate Zenodo archive labels without pre-deployment text in ID and EN', () => {
+  const { root } = createHarness();
+  const forbiddenPreDeploy = /Belum Deploy|Belum Dideploy|Not Deployed|Build Lokal|Local Build|belum dideploy|not yet deployed/i;
+
+  const badgeId = root.querySelector('[data-archive-badge="true"]');
+  assert.equal(badgeId.textContent, 'Tiga Aplikasi Riset · v1.0.0 Diarsipkan di Zenodo');
+  assert.equal(forbiddenPreDeploy.test(root.textContent), false);
+
+  const printSummaryId = root.querySelector('.print-summary');
+  assert.ok(printSummaryId.textContent.includes('Tiga Aplikasi Riset · v1.0.0 Diarsipkan di Zenodo · Katalog 2026-12-12'));
+  assert.ok(printSummaryId.textContent.includes('#1 Psychoeducation'));
+
+  root.querySelector('[data-action="set-lang-en"]').click();
+  const badgeEn = root.querySelector('[data-archive-badge="true"]');
+  assert.equal(badgeEn.textContent, 'Three Research Applications · v1.0.0 Archived on Zenodo');
+  assert.equal(forbiddenPreDeploy.test(root.textContent), false);
+
+  const printSummaryEn = root.querySelector('.print-summary');
+  assert.ok(printSummaryEn.textContent.includes('Three Research Applications · v1.0.0 Archived on Zenodo · Catalog 2026-12-12'));
+  assert.ok(printSummaryEn.textContent.includes('119 tests · 6 refs'));
+});
+
+test('motionFx stays inactive under prefers-reduced-motion and cleans up transforms/frames on destroy', () => {
+  const doc = createMockDocument();
+  const shell = doc.createElement('div');
+  const card = doc.createElement('article');
+  card.setAttribute('data-bento-tilt', 'true');
+  shell.append(card);
+
+  const winReduced = {
+    matchMedia: (q) => ({
+      matches: q.includes('pointer: fine') || q.includes('prefers-reduced-motion: reduce'),
+      addEventListener: () => {},
+      removeEventListener: () => {}
+    }),
+    requestAnimationFrame: () => 1,
+    cancelAnimationFrame: () => {}
+  };
+
+  const reducedFx = createMotionFx({ root: shell, windowObj: winReduced });
+  assert.equal(reducedFx.active, false);
+  shell.dispatchEvent({ type: 'pointermove', clientX: 80, clientY: 50, target: card });
+  assert.equal(shell.style.props.has('--spot-x'), false);
+  assert.equal(card.style.transform ?? '', '');
+  reducedFx.destroy();
+
+  let cancelledId = null;
+  const winActive = {
+    matchMedia: (q) => ({
+      matches: q.includes('pointer: fine'),
+      addEventListener: () => {},
+      removeEventListener: () => {}
+    }),
+    requestAnimationFrame: () => 42,
+    cancelAnimationFrame: (id) => {
+      cancelledId = id;
+    }
+  };
+
+  const activeFx = createMotionFx({ root: shell, windowObj: winActive });
+  assert.equal(activeFx.active, true);
+  shell.dispatchEvent({ type: 'pointermove', clientX: 100, clientY: 60, target: card });
+  assert.ok((card.style.transform ?? '').includes('rotateX'));
+  activeFx.destroy();
+  assert.equal(activeFx.active, false);
+  assert.equal(cancelledId, 42);
+  assert.equal(card.style.transform, '');
+  assert.equal(shell.style.props.has('--spot-x'), false);
 });
