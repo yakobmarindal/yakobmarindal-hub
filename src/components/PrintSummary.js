@@ -10,22 +10,52 @@ import { el, svgEl } from './domHelpers.js';
 
 function createPrintFlowSvg(doc, lang) {
   const boxes = [
-    { x: 4, w: 124, title: `${t(lang, 'diagram.node1Tag')} ${t(lang, 'diagram.node1Title')}`, sub: t(lang, 'diagram.node1Sub') },
-    { x: 146, w: 126, title: `${t(lang, 'diagram.node2Tag')} ${t(lang, 'diagram.node2Title')}`, sub: t(lang, 'diagram.node2Sub') },
-    { x: 290, w: 126, title: `${t(lang, 'diagram.node3Tag')} ${t(lang, 'diagram.node3Title')}`, sub: t(lang, 'diagram.node3Sub') },
-    { x: 434, w: 138, title: t(lang, 'diagram.archivalTitle'), sub: 'MIT · v1.0.0' },
-    { x: 590, w: 146, title: t(lang, 'diagram.identityTitle'), sub: '3 DOI · 0009-0004...' }
+    {
+      id: PORTFOLIO_PROJECTS[0].id,
+      x: 2,
+      w: 124,
+      title: `${t(lang, 'diagram.node1Tag')} ${t(lang, 'diagram.node1Title')}`,
+      sub: t(lang, 'diagram.node1Sub')
+    },
+    {
+      id: PORTFOLIO_PROJECTS[1].id,
+      x: 140,
+      w: 124,
+      title: `${t(lang, 'diagram.node2Tag')} ${t(lang, 'diagram.node2Title')}`,
+      sub: t(lang, 'diagram.node2Sub')
+    },
+    {
+      id: PORTFOLIO_PROJECTS[2].id,
+      x: 278,
+      w: 124,
+      title: `${t(lang, 'diagram.node3Tag')} ${t(lang, 'diagram.node3Title')}`,
+      sub: t(lang, 'diagram.node3Sub')
+    },
+    {
+      id: 'archival-layer',
+      x: 416,
+      w: 152,
+      title: t(lang, 'diagram.archivalTitle'),
+      subLines: [t(lang, 'diagram.archivalSubLine1'), t(lang, 'diagram.archivalSubLine2')]
+    },
+    {
+      id: 'zenodo-orcid',
+      x: 582,
+      w: 156,
+      title: t(lang, 'diagram.identityTitle'),
+      subLines: [t(lang, 'diagram.identitySubLine1'), t(lang, 'diagram.identitySubLine2')]
+    }
   ];
-  const arrows = [128, 272, 416, 572];
+  const arrows = [126, 264, 402, 568];
 
   return svgEl(
     doc,
     'svg',
     {
       class: 'print-flow-svg',
-      viewBox: '0 0 740 54',
+      viewBox: '0 0 740 66',
       width: '100%',
-      height: '44',
+      height: '64',
       role: 'img',
       'aria-label': t(lang, 'print.svgAriaLabel')
     },
@@ -51,24 +81,60 @@ function createPrintFlowSvg(doc, lang) {
     arrows.map((x) =>
       svgEl(doc, 'line', {
         x1: x + 1,
-        y1: 27,
-        x2: x + 15,
-        y2: 27,
+        y1: 33,
+        x2: x + 12,
+        y2: 33,
         stroke: '#334155',
         'stroke-width': '1.5',
         'marker-end': 'url(#print-arrow-head)'
       })
     ),
-    boxes.map((b) =>
-      svgEl(
+    boxes.map((b) => {
+      const subText = Array.isArray(b.subLines)
+        ? svgEl(
+            doc,
+            'text',
+            {
+              x: b.x + 10,
+              y: 35,
+              fill: '#334155',
+              'font-family': 'monospace',
+              'font-size': '8.2'
+            },
+            b.subLines.map((line, idx) =>
+              svgEl(
+                doc,
+                'tspan',
+                {
+                  x: b.x + 10,
+                  dy: idx === 0 ? '0' : '12'
+                },
+                line
+              )
+            )
+          )
+        : svgEl(
+            doc,
+            'text',
+            {
+              x: b.x + 10,
+              y: 38,
+              fill: '#334155',
+              'font-family': 'monospace',
+              'font-size': '8.2'
+            },
+            b.sub
+          );
+
+      return svgEl(
         doc,
         'g',
-        {},
+        { 'data-print-node': b.id },
         svgEl(doc, 'rect', {
           x: b.x,
-          y: 4,
+          y: 2,
           width: b.w,
-          height: 46,
+          height: 62,
           rx: '5',
           fill: '#F8FAFC',
           stroke: '#334155',
@@ -78,29 +144,18 @@ function createPrintFlowSvg(doc, lang) {
           doc,
           'text',
           {
-            x: b.x + 8,
-            y: 22,
+            x: b.x + 10,
+            y: 20,
             fill: '#0F172A',
             'font-family': 'Georgia, serif',
-            'font-size': '10',
+            'font-size': '9.5',
             'font-weight': '700'
           },
           b.title
         ),
-        svgEl(
-          doc,
-          'text',
-          {
-            x: b.x + 8,
-            y: 38,
-            fill: '#334155',
-            'font-family': 'monospace',
-            'font-size': '8.5'
-          },
-          b.sub
-        )
-      )
-    )
+        subText
+      );
+    })
   );
 }
 

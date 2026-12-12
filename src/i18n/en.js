@@ -77,8 +77,12 @@ export const EN_DICTIONARY = deepFreeze({
     node3Sub: '57 tests · 7 refs',
     archivalTitle: 'Open-Science Archival',
     archivalSub: 'MIT License · v1.0.0 · 2026-12-12',
+    archivalSubLine1: 'MIT License · v1.0.0',
+    archivalSubLine2: '2026-12-12',
     identityTitle: 'Zenodo DOI + ORCID',
     identitySub: '3 Software DOIs · 0009-0004-2394-2559',
+    identitySubLine1: '3 Software DOIs',
+    identitySubLine2: '0009-0004-2394-2559',
     interactiveHint: 'Activate app nodes #1–#3 via click or keyboard (Enter/Space) to load their citation in Citation Studio.'
   },
   projects: {
@@ -191,9 +195,9 @@ export const EN_DICTIONARY = deepFreeze({
       {
         stage: 'Stage 2',
         title: 'Integrated Portfolio Hub (This Project)',
-        status: 'in-progress',
+        status: 'completed',
         detail:
-          'Unifies researcher identity, three applications, Zenodo DOIs, APA 7/BibTeX citation engine, and privacy-ethics transparency inside the OBSIDIAN EDITORIAL STUDIO interface.'
+          'Unifies researcher identity, three applications, Zenodo DOIs, APA 7/BibTeX citation engine, and privacy-ethics transparency inside the OBSIDIAN EDITORIAL STUDIO interface, now live at yakobmarindal.netlify.app.'
       },
       {
         stage: 'Stage 3',

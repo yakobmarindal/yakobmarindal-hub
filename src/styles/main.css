@@ -475,18 +475,20 @@ textarea {
 /* Ecosystem Diagram */
 .diagram-card {
   padding: var(--space-5);
+  min-width: 0;
 }
 
 .diagram-svg-wrap {
   width: 100%;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 .ecosystem-svg {
   display: block;
   width: 100%;
   height: auto;
-  min-width: 280px;
+  min-width: 1130px;
 }
 
 .svg-node-interactive {
@@ -959,7 +961,15 @@ textarea {
 .studio-footer {
   border-top: 1px solid var(--border-subtle);
   background: var(--bg-surface);
-  padding-block: var(--space-6);
+  padding-top: var(--space-6);
+  padding-bottom: 4.5rem;
+}
+
+.footer-actions {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  margin-top: 0.35rem;
 }
 
 .footer-grid {
@@ -1132,6 +1142,10 @@ textarea {
   .skip-link,
   .share-backdrop {
     display: none !important;
+  }
+
+  .studio-footer {
+    padding-bottom: 0 !important;
   }
 
   .print-summary {

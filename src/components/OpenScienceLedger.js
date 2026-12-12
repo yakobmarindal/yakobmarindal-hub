@@ -1,3 +1,4 @@
+import { ROADMAP_STAGES } from '../logic/portfolioCatalog.js';
 import { t } from '../i18n/i18n.js';
 import { createIcon, el } from './domHelpers.js';
 
@@ -103,11 +104,12 @@ export function renderOpenScienceLedger({ doc, state }) {
       doc,
       'div',
       { className: 'roadmap-grid' },
-      roadmapStages.map((stage) =>
-        el(
+      roadmapStages.map((stage, index) => {
+        const canonicalStatus = ROADMAP_STAGES[index]?.status ?? stage.status;
+        return el(
           doc,
           'div',
-          { className: 'roadmap-card', dataset: { roadmapStatus: stage.status } },
+          { className: 'roadmap-card', dataset: { roadmapStatus: canonicalStatus } },
           el(
             doc,
             'div',
@@ -116,15 +118,15 @@ export function renderOpenScienceLedger({ doc, state }) {
             el(
               doc,
               'span',
-              { className: getRoadmapBadgeClass(stage.status) },
-              createIcon(doc, getRoadmapIcon(stage.status)),
-              el(doc, 'span', { text: statusLabels[stage.status] ?? stage.status })
+              { className: getRoadmapBadgeClass(canonicalStatus) },
+              createIcon(doc, getRoadmapIcon(canonicalStatus)),
+              el(doc, 'span', { text: statusLabels[canonicalStatus] ?? canonicalStatus })
             )
           ),
           el(doc, 'h4', { text: stage.title }),
           el(doc, 'p', { text: stage.detail })
-        )
-      )
+        );
+      })
     )
   );
 

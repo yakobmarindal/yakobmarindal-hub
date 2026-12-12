@@ -77,8 +77,12 @@ export const ID_DICTIONARY = deepFreeze({
     node3Sub: '57 tes · 7 ref',
     archivalTitle: 'Open-Science Archival',
     archivalSub: 'MIT License · v1.0.0 · 2026-12-12',
+    archivalSubLine1: 'MIT License · v1.0.0',
+    archivalSubLine2: '2026-12-12',
     identityTitle: 'Zenodo DOI + ORCID',
     identitySub: '3 DOI Perangkat Lunak · 0009-0004-2394-2559',
+    identitySubLine1: '3 DOI Perangkat Lunak',
+    identitySubLine2: '0009-0004-2394-2559',
     interactiveHint: 'Pilih node aplikasi #1–#3 dengan klik atau keyboard (Enter/Spasi) untuk memuat sitasinya di Studio Sitasi.'
   },
   projects: {
@@ -191,9 +195,9 @@ export const ID_DICTIONARY = deepFreeze({
       {
         stage: 'Tahap 2',
         title: 'Integrated Portfolio Hub (Proyek Ini)',
-        status: 'in-progress',
+        status: 'completed',
         detail:
-          'Menyatukan profil peneliti, tiga aplikasi, DOI Zenodo, generator sitasi APA 7/BibTeX, dan transparansi privasi-etika dalam antarmuka OBSIDIAN EDITORIAL STUDIO.'
+          'Menyatukan profil peneliti, tiga aplikasi, DOI Zenodo, generator sitasi APA 7/BibTeX, dan transparansi privasi-etika dalam antarmuka OBSIDIAN EDITORIAL STUDIO yang telah live di yakobmarindal.netlify.app.'
       },
       {
         stage: 'Tahap 3',

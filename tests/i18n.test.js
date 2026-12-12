@@ -85,4 +85,18 @@ test('t() interpolates parameters and keeps canonical URLs/DOIs untouched', () =
   assert.equal(enMsg, 'Showing 1 of 3 applications in domain: Psychoeducation.');
   assert.ok(t('id', 'diagram.identitySub').includes('0009-0004-2394-2559'));
   assert.ok(t('en', 'diagram.identitySub').includes('0009-0004-2394-2559'));
+  assert.equal(t('id', 'diagram.identitySubLine2'), '0009-0004-2394-2559');
+  assert.equal(t('en', 'diagram.identitySubLine2'), '0009-0004-2394-2559');
+  assert.equal(t('id', 'diagram.archivalSubLine1'), 'MIT License · v1.0.0');
+  assert.equal(t('en', 'diagram.archivalSubLine1'), 'MIT License · v1.0.0');
+  assert.equal(t('id', 'diagram.archivalSubLine2'), '2026-12-12');
+  assert.equal(t('en', 'diagram.archivalSubLine2'), '2026-12-12');
+  assert.deepEqual(
+    t('id', 'ledger.roadmapStages').map((s) => s.status),
+    ['completed', 'completed', 'planned', 'planned']
+  );
+  assert.deepEqual(
+    t('en', 'ledger.roadmapStages').map((s) => s.status),
+    ['completed', 'completed', 'planned', 'planned']
+  );
 });

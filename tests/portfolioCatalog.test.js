@@ -5,6 +5,7 @@ import {
   PORTFOLIO_CATALOG,
   PORTFOLIO_PROJECTS,
   RESEARCHER_PROFILE,
+  ROADMAP_STAGES,
   computeEcosystemMetrics,
   getAvailableDomains,
   getProjectById
@@ -14,7 +15,7 @@ test('catalog contains exact canonical researcher identity and hub metadata', ()
   assert.equal(HUB_IDENTITY.name, 'YAKOBMARINDAL-HUB');
   assert.equal(HUB_IDENTITY.productName, 'Open-Science Digital Psychology Lab & Portfolio Hub');
   assert.equal(HUB_IDENTITY.interfaceName, 'OBSIDIAN EDITORIAL STUDIO');
-  assert.equal(HUB_IDENTITY.deploymentStatus, 'not-deployed');
+  assert.equal(HUB_IDENTITY.deploymentStatus, 'live');
   assert.equal(HUB_IDENTITY.targetUrl, 'https://yakobmarindal.netlify.app');
   assert.equal(HUB_IDENTITY.targetRepositoryUrl, 'https://github.com/yakobmarindal/yakobmarindal-hub');
   assert.equal(HUB_IDENTITY.license, 'MIT');
@@ -87,6 +88,8 @@ test('catalog and nested structures are deeply immutable', () => {
   assert.equal(Object.isFrozen(PORTFOLIO_CATALOG), true);
   assert.equal(Object.isFrozen(PORTFOLIO_PROJECTS), true);
   assert.equal(Object.isFrozen(RESEARCHER_PROFILE), true);
+  assert.equal(Object.isFrozen(ROADMAP_STAGES), true);
+  assert.equal(Object.isFrozen(ROADMAP_STAGES[1]), true);
   assert.equal(Object.isFrozen(PORTFOLIO_PROJECTS[0].metrics), true);
   assert.equal(Object.isFrozen(PORTFOLIO_PROJECTS[0].zenodo), true);
   assert.equal(Object.isFrozen(PORTFOLIO_PROJECTS[0].zenodo.keywords), true);
@@ -134,4 +137,21 @@ test('lookup helpers resolve valid project IDs and domain list cleanly', () => {
     'self-regulation',
     'research-methodology'
   ]);
+});
+
+test('canonical roadmap marks Stage 1 and Stage 2 completed while keeping Stages 3 and 4 planned', () => {
+  assert.equal(ROADMAP_STAGES.length, 4);
+  assert.equal(PORTFOLIO_CATALOG.roadmap, ROADMAP_STAGES);
+  assert.deepEqual(
+    ROADMAP_STAGES.map((stage) => ({ id: stage.id, status: stage.status })),
+    [
+      { id: 'stage-1', status: 'completed' },
+      { id: 'stage-2', status: 'completed' },
+      { id: 'stage-3', status: 'planned' },
+      { id: 'stage-4', status: 'planned' }
+    ]
+  );
+  assert.throws(() => {
+    ROADMAP_STAGES[2].status = 'completed';
+  }, TypeError);
 });

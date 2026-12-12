@@ -11,7 +11,7 @@ export function renderEcosystemDiagram({ doc, state, controller, onSelectProject
       x: 20,
       y: 42,
       w: 175,
-      h: 96,
+      h: 112,
       tag: t(lang, 'diagram.node1Tag'),
       title: t(lang, 'diagram.node1Title'),
       sub: t(lang, 'diagram.node1Sub'),
@@ -23,7 +23,7 @@ export function renderEcosystemDiagram({ doc, state, controller, onSelectProject
       x: 225,
       y: 42,
       w: 175,
-      h: 96,
+      h: 112,
       tag: t(lang, 'diagram.node2Tag'),
       title: t(lang, 'diagram.node2Title'),
       sub: t(lang, 'diagram.node2Sub'),
@@ -35,7 +35,7 @@ export function renderEcosystemDiagram({ doc, state, controller, onSelectProject
       x: 430,
       y: 42,
       w: 175,
-      h: 96,
+      h: 112,
       tag: t(lang, 'diagram.node3Tag'),
       title: t(lang, 'diagram.node3Title'),
       sub: t(lang, 'diagram.node3Sub'),
@@ -47,10 +47,10 @@ export function renderEcosystemDiagram({ doc, state, controller, onSelectProject
       x: 645,
       y: 42,
       w: 205,
-      h: 96,
+      h: 112,
       tag: 'ARCHIVE',
       title: t(lang, 'diagram.archivalTitle'),
-      sub: t(lang, 'diagram.archivalSub'),
+      subLines: [t(lang, 'diagram.archivalSubLine1'), t(lang, 'diagram.archivalSubLine2')],
       interactive: false,
       accent: 'var(--accent-secondary-text)'
     },
@@ -59,20 +59,20 @@ export function renderEcosystemDiagram({ doc, state, controller, onSelectProject
       x: 890,
       y: 42,
       w: 220,
-      h: 96,
+      h: 112,
       tag: 'PID',
       title: t(lang, 'diagram.identityTitle'),
-      sub: t(lang, 'diagram.identitySub'),
+      subLines: [t(lang, 'diagram.identitySubLine1'), t(lang, 'diagram.identitySubLine2')],
       interactive: false,
       accent: 'var(--status-completed)'
     }
   ];
 
   const connectors = [
-    { x1: 195, y1: 90, x2: 225, y2: 90 },
-    { x1: 400, y1: 90, x2: 430, y2: 90 },
-    { x1: 605, y1: 90, x2: 645, y2: 90 },
-    { x1: 850, y1: 90, x2: 890, y2: 90 }
+    { x1: 195, y1: 98, x2: 225, y2: 98 },
+    { x1: 400, y1: 98, x2: 430, y2: 98 },
+    { x1: 605, y1: 98, x2: 645, y2: 98 },
+    { x1: 850, y1: 98, x2: 890, y2: 98 }
   ];
 
   // Strict 5-layer SVG painter order: connectors -> backgrounds -> outlines -> icons -> labels
@@ -119,6 +119,7 @@ export function renderEcosystemDiagram({ doc, state, controller, onSelectProject
     { 'data-layer': 'node-fills' },
     nodes.map((n) =>
       svgEl(doc, 'rect', {
+        'data-node-rect': n.id,
         x: n.x,
         y: n.y,
         width: n.w,
@@ -176,6 +177,42 @@ export function renderEcosystemDiagram({ doc, state, controller, onSelectProject
         groupAttrs['aria-label'] = `${n.title} (${n.tag}) — ${t(lang, 'cta.citeApp')}`;
       }
 
+      const subtitleNode = Array.isArray(n.subLines)
+        ? svgEl(
+            doc,
+            'text',
+            {
+              x: n.x + 14,
+              y: n.y + 76,
+              fill: 'var(--text-secondary)',
+              'font-family': 'ui-monospace, monospace',
+              'font-size': '11'
+            },
+            n.subLines.map((line, idx) =>
+              svgEl(
+                doc,
+                'tspan',
+                {
+                  x: n.x + 14,
+                  dy: idx === 0 ? '0' : '16'
+                },
+                line
+              )
+            )
+          )
+        : svgEl(
+            doc,
+            'text',
+            {
+              x: n.x + 14,
+              y: n.y + 76,
+              fill: 'var(--text-secondary)',
+              'font-family': 'ui-monospace, monospace',
+              'font-size': '11'
+            },
+            n.sub
+          );
+
       const g = svgEl(
         doc,
         'g',
@@ -196,13 +233,7 @@ export function renderEcosystemDiagram({ doc, state, controller, onSelectProject
           'font-size': '14',
           'font-weight': '700'
         }, n.title),
-        svgEl(doc, 'text', {
-          x: n.x + 14,
-          y: n.y + 76,
-          fill: 'var(--text-secondary)',
-          'font-family': 'ui-monospace, monospace',
-          'font-size': '11'
-        }, n.sub)
+        subtitleNode
       );
 
       if (n.interactive) {
@@ -228,7 +259,7 @@ export function renderEcosystemDiagram({ doc, state, controller, onSelectProject
     'svg',
     {
       class: 'ecosystem-svg',
-      viewBox: '0 0 1130 180',
+      viewBox: '0 0 1130 196',
       role: 'img',
       'aria-labelledby': 'ecosystem-svg-title ecosystem-svg-desc'
     },
@@ -262,7 +293,15 @@ export function renderEcosystemDiagram({ doc, state, controller, onSelectProject
       doc,
       'div',
       { className: 'bento-card diagram-card' },
-      el(doc, 'div', { className: 'diagram-svg-wrap' }, svg),
+      el(
+        doc,
+        'div',
+        {
+          className: 'diagram-svg-wrap',
+          attrs: { tabindex: '0', role: 'region', 'aria-label': t(lang, 'diagram.svgTitle') }
+        },
+        svg
+      ),
       el(doc, 'p', { className: 'diagram-hint', text: t(lang, 'diagram.interactiveHint') })
     )
   );

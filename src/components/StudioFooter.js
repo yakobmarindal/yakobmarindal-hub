@@ -23,7 +23,23 @@ export function renderStudioFooter({ doc, state, onPrint }) {
         el(doc, 'p', {
           className: 'footer-text',
           text: `${t(lang, 'footer.licensePrefix')}: ${HUB_IDENTITY.license} · ${HUB_IDENTITY.copyright}`
-        })
+        }),
+        el(
+          doc,
+          'div',
+          { className: 'footer-actions' },
+          el(
+            doc,
+            'button',
+            {
+              className: 'btn btn-compact',
+              attrs: { type: 'button', 'data-action': 'footer-print-summary' },
+              on: { click: () => onPrint?.() }
+            },
+            createIcon(doc, 'printer'),
+            el(doc, 'span', { text: t(lang, 'footer.printCta') })
+          )
+        )
       ),
       el(
         doc,
@@ -63,18 +79,7 @@ export function renderStudioFooter({ doc, state, onPrint }) {
         { className: 'footer-col-governance' },
         el(doc, 'p', { className: 'footer-text', text: t(lang, 'footer.zeroTrackingNote') }),
         el(doc, 'p', { className: 'footer-text', text: t(lang, 'ethics.footerStatement') }),
-        el(doc, 'p', { className: 'footer-text', text: t(lang, 'footer.archiveNote') }),
-        el(
-          doc,
-          'button',
-          {
-            className: 'btn btn-compact',
-            attrs: { type: 'button', 'data-action': 'footer-print-summary' },
-            on: { click: () => onPrint?.() }
-          },
-          createIcon(doc, 'printer'),
-          el(doc, 'span', { text: t(lang, 'footer.printCta') })
-        )
+        el(doc, 'p', { className: 'footer-text', text: t(lang, 'footer.archiveNote') })
       )
     )
   );

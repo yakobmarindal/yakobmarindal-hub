@@ -8,7 +8,7 @@ A single-entry, client-side, zero-tracking research portfolio gateway uniting th
 - **Academic Affiliation**: Department of Psychology, Universitas Pendidikan Muhammadiyah (UNIMUDA) Sorong, Southwest Papua, Indonesia
 - **ORCID**: https://orcid.org/0009-0004-2394-2559
 - **GitHub Repository (`origin`)**: https://github.com/yakobmarindal/yakobmarindal-hub
-- **Target Deployment URL**: https://yakobmarindal.netlify.app *(not yet deployed)*
+- **Public Live URL**: https://yakobmarindal.netlify.app *(Status: **LIVE / DEPLOYED**, verified on `2026-12-12`)*
 - **License**: MIT (`Copyright (c) 2026 Yakob Yenbiser Marindal`)
 
 ---
@@ -33,7 +33,7 @@ All catalog records are stored in `src/logic/portfolioCatalog.js` as deeply immu
 | Toolkit Interaktif Regulasi Diri & Ketenangan Pra-Performa | https://toolkit-regulasi-diri.netlify.app | https://github.com/yakobmarindal/toolkit-regulasi-diri | https://doi.org/10.5281/zenodo.25116467 | v1.0.0 | 97 | 11 | 9 |
 | Simulator Interaktif Desain Riset & Validitas Internal | https://simulator-desain-riset.netlify.app | https://github.com/yakobmarindal/simulator-desain-riset | https://doi.org/10.5281/zenodo.25116486 | v1.0.0 | 57 | 7 | 4 |
 
-> **Scope Note**: The `v1.0.0` Zenodo DOIs belong to the three individual research applications above. They do **not** mean the `yakobmarindal-hub` gateway itself has a `v1.0.0` Zenodo archive, DOI, or live deployment.
+> **Scope Note**: The `v1.0.0` Zenodo DOIs belong to the three individual research applications above. They do **not** mean the `yakobmarindal-hub` gateway itself has a `v1.0.0` Zenodo archive or software DOI.
 
 ---
 
@@ -47,7 +47,7 @@ All catalog records are stored in `src/logic/portfolioCatalog.js` as deeply immu
   - **18** references with active DOIs (`5 + 9 + 4`)
   - **0** configured tracking services; **0** runtime dependencies
 - **Hub Repository (`yakobmarindal-hub`) Verification Metrics**:
-  - **28 / 28** automated tests passing via `npm test` (`node --test`: 7 test suites, 0 failed, 0 skipped)
+  - **29 / 29** automated tests passing via `npm test` (`node --test`: 7 test files, 0 failed, 0 skipped)
   - **1** direct `devDependency` (`vite ^8.4.2`) and **0** production runtime `dependencies`
 
 ---
@@ -56,6 +56,17 @@ All catalog records are stored in `src/logic/portfolioCatalog.js` as deeply immu
 
 - **Evidence-Informed**: Application content, psychoeducational guides, self-regulation exercises, and experimental design taxonomies are informed by 24 APA 7 scholarly references (18 with active DOIs).
 - **Empirically Validated (Not Yet Conducted)**: Formal empirical validation requires systematic user studies (such as System Usability Scale [SUS] evaluation and field trials). Neither this hub nor the three applications claim empirical validation yet. Planned evaluation stages (SUS and optional OSF documentation) remain marked **Planned** in the in-app Open-Science Roadmap.
+
+---
+
+## Open-Science Roadmap (4 Stages)
+
+| Stage | Milestone | Canonical Status | Notes |
+|---|---|---|---|
+| Stage 1 | DOI Archival | **Completed** | All three applications hold permanent Zenodo `v1.0.0` DOIs (`2026-12-12`, MIT License) |
+| Stage 2 | Integrated Portfolio Hub | **Completed** | Public hub is live at https://yakobmarindal.netlify.app (verified `2026-12-12`) |
+| Stage 3 | Empirical Evaluation | **Planned** | Planned SUS usability evaluation and optional OSF documentation; not yet executed |
+| Stage 4 | Psychometric Expansion | **Planned** | Long-term open psychometric instrument expansion following empirical evaluation; not yet built |
 
 ---
 
@@ -77,9 +88,10 @@ Verified on `Chrome/158.0.8127.108` via Chrome DevTools Protocol against `vite p
 | Dark Obsidian Contrast | 196 HTML + SVG text elements; 46 UI/SVG non-text elements | **196/196 text pass** (min `5.81:1`); **46/46 non-text pass** (min `3.73:1`) |
 | Light Warm Alabaster Contrast | 196 HTML + SVG text elements; 46 UI/SVG non-text elements | **196/196 text pass** (min `4.95:1`); **46/46 non-text pass** (min `4.41:1`) |
 | Print Mode Contrast | 68 print HTML + SVG text elements; 34 print UI/SVG non-text elements | **68/68 text pass** (min `9.90:1`); **34/34 non-text pass** (min `4.76:1`) |
-| SVG Diagram Audit | 15 `<text>` + 14 graphic nodes (`EcosystemDiagram`); 10 `<text>` + 9 graphic nodes (Print SVG) | **100% pass** (Dark min `7.59:1` text / `3.75:1` graphic; Light min `5.74:1` / `4.74:1`; Print min `9.90:1` / `10.35:1`) |
-| Bilingual A4 Print PDF (`ID`) | `Page.printToPDF` under `media: 'print'` | **1 page** A4 portrait (`594.96 × 841.92` pt, `113,137` bytes), visually verified intact |
-| Bilingual A4 Print PDF (`EN`) | `Page.printToPDF` under `media: 'print'` | **1 page** A4 portrait (`594.96 × 841.92` pt, `114,398` bytes), visually verified intact |
+| SVG Diagram Geometry (`EcosystemDiagram` & Print SVG) | Nodes #4 & #5 (`Open-Science Archival`, `Zenodo DOI + ORCID`) across `320/375/768/1280px` × `dark`/`light` × `id`/`en` + `print` via `getBBox()`/`getScreenCTM()` & `getBoundingClientRect()` | **100% pass**: 0 overflow, 0 clipping, 0 overlap, full ORCID `0009-0004-2394-2559` via `<tspan>`; screen padding min `13.00px` (`>= 8px`), print padding min `8.70px` (`>= 8px`) |
+| Footer & Netlify Badge Clearance | `320/375/768/1280px` vs measured live Netlify badge (`197 × 64` px) QA fixture + `media: 'print'` | **4/4 pass**: left-aligned print CTA, `4.5rem` (`72px`) screen `padding-bottom`, `0px²` overlap (`>= 66.55px` button clearance; `~8px` grid clearance); print `padding-bottom: 0px` |
+| Bilingual A4 Print PDF (`ID`) | `Page.printToPDF` under `media: 'print'` | **1 page** A4 portrait (`594.96 × 841.92` pt, `114,890` bytes), text & visual layout verified intact |
+| Bilingual A4 Print PDF (`EN`) | `Page.printToPDF` under `media: 'print'` | **1 page** A4 portrait (`594.96 × 841.92` pt, `115,887` bytes), text & visual layout verified intact |
 | Reduced-Motion Verification | CDP `prefers-reduced-motion: reduce` + real `mouseMoved` events | Spotlight (`--spot-x`/`--spot-y`) & tilt active in `no-preference`, completely inactive (`""`, `computedTransform: "none"`) in `reduce` |
 | Responsive Matrix | `320px`, `375px`, `768px`, `1280px` × `dark`/`light` × `id`/`en` | **16/16 pass** (`0` horizontal overflow, `0` element overlap, `0` out-of-viewport nodes) |
 | Runtime Network & Storage | Reload + interactive inspection in Chrome preview | `3` local requests, `0` external requests, `0` HTTP errors, `0` console exceptions, `0` storage items |
@@ -88,11 +100,11 @@ Verified on `Chrome/158.0.8127.108` via Chrome DevTools Protocol against `vite p
 
 ---
 
-## Deployment Status
+## Deployment & Synchronization Status
 
-**Status**: **Ready for deployment after GitHub synchronization and deployment configuration.**
-
-This repository is prepared locally at Commit #2 on branch `main`. No `git push` to GitHub and no deployment to `https://yakobmarindal.netlify.app` have been executed yet.
+- **Public Website Status**: **LIVE / DEPLOYED** at https://yakobmarindal.netlify.app (HTTP `200`, verified on `2026-12-12` via Chrome Headless CDP; served from the previous Netlify deployment of Commit #2 `f131755`).
+- **Local Commit #3 Status**: Completed locally on branch `main` (SVG Node #4/#5 `<tspan>` boundary fix, left-aligned footer print CTA with `4.5rem` Netlify badge clearance, Stage 2 roadmap `completed` transition, and documentation synchronization).
+- **GitHub Push & Latest Deployment Status**: Commit #3 has **not been pushed** to `origin` and **has not been deployed** to Netlify yet. Consequently, Commit #3 source updates (including the updated SVG layout, footer button placement, and Stage 2 `Completed` roadmap badge) are not yet visible on the live website until the next `git push` and Netlify deployment run.
 
 ---
 
@@ -110,4 +122,4 @@ npm run preview
 
 ## Ringkasan Konteks Bahasa Indonesia
 
-`yakobmarindal-hub` adalah gerbang portofolio riset terbuka satu pintu (*Open-Science Digital Psychology Lab & Portfolio Hub*) milik **Yakob Yenbiser Marindal** (Departemen Psikologi, UNIMUDA Sorong, Papua Barat Daya). Hub ini menyatukan tiga aplikasi psikologi tanpa pelacak (*Platform Asesmen Mandiri & Psikoedukasi Interaktif*, *Toolkit Interaktif Regulasi Diri & Ketenangan Pra-Performa*, dan *Simulator Interaktif Desain Riset & Validitas Internal*), tiga DOI arsip Zenodo (`v1.0.0`), profil ORCID, serta studio sitasi APA 7 dan BibTeX dalam antarmuka **OBSIDIAN EDITORIAL STUDIO** dengan arsitektur sisi klien *zero-tracking* (`0` dependensi runtime, `0` penyimpanan persisten, `0` permintaan jaringan otomatis). Seluruh hasil audit unit test (`28/28`), build produksi (`vite 8.4.2`), dan verifikasi Chrome Headless CDP (kontras Dark/Light/Print, PDF A4 ID & EN masing-masing 1 halaman, `prefers-reduced-motion`, dan 16 kombinasi responsif) telah terpenuhi di tingkat lokal, sementara status hub tetap **belum dideploy** dan **belum di-push** ke GitHub.
+`yakobmarindal-hub` adalah gerbang portofolio riset terbuka satu pintu (*Open-Science Digital Psychology Lab & Portfolio Hub*) milik **Yakob Yenbiser Marindal** (Departemen Psikologi, UNIMUDA Sorong, Papua Barat Daya). Hub ini menyatukan tiga aplikasi psikologi tanpa pelacak (*Platform Asesmen Mandiri & Psikoedukasi Interaktif*, *Toolkit Interaktif Regulasi Diri & Ketenangan Pra-Performa*, dan *Simulator Interaktif Desain Riset & Validitas Internal*), tiga DOI arsip Zenodo (`v1.0.0`), profil ORCID, serta studio sitasi APA 7 dan BibTeX dalam antarmuka **OBSIDIAN EDITORIAL STUDIO** dengan arsitektur sisi klien *zero-tracking* (`0` dependensi runtime, `0` penyimpanan persisten, `0` permintaan jaringan otomatis). Situs publiknya telah berstatus **LIVE / DEPLOYED** di https://yakobmarindal.netlify.app (terverifikasi pada `2026-12-12` dari deployment sebelumnya), sehingga Peta Jalan Tahap 1 (*DOI Archival*) dan Tahap 2 (*Integrated Portfolio Hub*) berstatus **Selesai**, sementara Tahap 3 (*Evaluasi Empiris*) dan Tahap 4 (*Ekspansi Psikometrik*) tetap **Direncanakan**. Perubahan Commit #3 lokal (perbaikan overflow teks SVG Node #4/#5 dengan `<tspan>` dan ORCID utuh, perataan kiri tombol cetak footer dengan `padding-bottom: 4.5rem`, serta sinkronisasi Tahap 2 & dokumentasi) telah lulus audit unit test (`29/29`), build produksi (`vite 8.4.2`), dan verifikasi Chrome Headless CDP (geometri SVG `>= 8 CSS px`, bebas kolisi footer, PDF A4 ID & EN masing-masing 1 halaman, `prefers-reduced-motion`, dan 16 kombinasi responsif), namun **belum di-push** ke GitHub dan **belum dideploy** ke Netlify.

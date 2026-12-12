@@ -31,7 +31,7 @@ export const HUB_IDENTITY = deepFreeze({
   interfaceName: 'OBSIDIAN EDITORIAL STUDIO',
   targetUrl: 'https://yakobmarindal.netlify.app',
   targetRepositoryUrl: 'https://github.com/yakobmarindal/yakobmarindal-hub',
-  deploymentStatus: 'not-deployed',
+  deploymentStatus: 'live',
   license: 'MIT',
   copyright: 'Copyright (c) 2026 Yakob Yenbiser Marindal',
   canonicalReleaseDate: '2026-12-12',
@@ -282,10 +282,18 @@ export const PORTFOLIO_PROJECTS = deepFreeze([
   }
 ]);
 
+export const ROADMAP_STAGES = deepFreeze([
+  { id: 'stage-1', order: 1, key: 'doi-archival', status: 'completed' },
+  { id: 'stage-2', order: 2, key: 'integrated-portfolio-hub', status: 'completed' },
+  { id: 'stage-3', order: 3, key: 'empirical-evaluation', status: 'planned' },
+  { id: 'stage-4', order: 4, key: 'psychometric-expansion', status: 'planned' }
+]);
+
 export const PORTFOLIO_CATALOG = deepFreeze({
   hub: HUB_IDENTITY,
   researcher: RESEARCHER_PROFILE,
-  projects: PORTFOLIO_PROJECTS
+  projects: PORTFOLIO_PROJECTS,
+  roadmap: ROADMAP_STAGES
 });
 
 export function getProjectById(projectId, projects = PORTFOLIO_PROJECTS) {

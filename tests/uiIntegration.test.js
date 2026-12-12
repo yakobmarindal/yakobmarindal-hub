@@ -94,15 +94,25 @@ test('full UI mounts header, hero metrics, diagram, 3 project cards, citation st
   const roadmapCards = root.querySelectorAll('.roadmap-card');
   assert.equal(roadmapCards.length, 4);
   assert.equal(roadmapCards[0].getAttribute('data-roadmap-status'), 'completed');
-  assert.equal(roadmapCards[1].getAttribute('data-roadmap-status'), 'in-progress');
+  assert.equal(roadmapCards[1].getAttribute('data-roadmap-status'), 'completed');
   assert.equal(roadmapCards[2].getAttribute('data-roadmap-status'), 'planned');
   assert.equal(roadmapCards[3].getAttribute('data-roadmap-status'), 'planned');
+  assert.ok(roadmapCards[1].textContent.includes('Selesai'));
 
   // Verify Print summary exists and Print button triggers window.print() only on click
   assert.ok(root.querySelector('.print-summary'));
   assert.equal(getPrintCount(), 0);
   root.querySelector('[data-action="print-summary"]').click();
   assert.equal(getPrintCount(), 1);
+
+  // Verify footer print CTA is placed in left identity column (not bottom-right governance column)
+  const footerIdentityCol = root.querySelector('.footer-col-identity');
+  const footerGovernanceCol = root.querySelector('.footer-col-governance');
+  const footerPrintBtn = footerIdentityCol.querySelector('[data-action="footer-print-summary"]');
+  assert.ok(footerPrintBtn);
+  assert.equal(footerGovernanceCol.querySelector('[data-action="footer-print-summary"]'), null);
+  footerPrintBtn.click();
+  assert.equal(getPrintCount(), 2);
 });
 
 test('theme toggle, language switcher, domain filter, and project cite action coordinate cleanly', () => {
@@ -169,15 +179,36 @@ test('public UI and Print Summary render accurate Zenodo archive labels without 
   const printSummaryId = root.querySelector('.print-summary');
   assert.ok(printSummaryId.textContent.includes('Tiga Aplikasi Riset · v1.0.0 Diarsipkan di Zenodo · Katalog 2026-12-12'));
   assert.ok(printSummaryId.textContent.includes('#1 Psychoeducation'));
+  assert.equal(root.textContent.includes('0009-0004...'), false);
+
+  // Verify SVG Nodes #4 and #5 split subtitles with <tspan> and retain full canonical ORCID in ID & EN
+  const node4Id = root.querySelector('[data-node-id="archival-layer"]');
+  const node5Id = root.querySelector('[data-node-id="zenodo-orcid"]');
+  assert.equal(node4Id.querySelectorAll('tspan').length, 2);
+  assert.equal(node5Id.querySelectorAll('tspan').length, 2);
+  assert.ok(node5Id.textContent.includes('0009-0004-2394-2559'));
+  assert.ok(printSummaryId.querySelector('[data-print-node="zenodo-orcid"]').textContent.includes('0009-0004-2394-2559'));
 
   root.querySelector('[data-action="set-lang-en"]').click();
   const badgeEn = root.querySelector('[data-archive-badge="true"]');
   assert.equal(badgeEn.textContent, 'Three Research Applications · v1.0.0 Archived on Zenodo');
   assert.equal(forbiddenPreDeploy.test(root.textContent), false);
 
+  const roadmapEn = root.querySelectorAll('.roadmap-card');
+  assert.ok(roadmapEn[1].textContent.includes('Completed'));
+  assert.ok(roadmapEn[2].textContent.includes('Planned'));
+  assert.ok(roadmapEn[3].textContent.includes('Planned'));
+
+  const node5En = root.querySelector('[data-node-id="zenodo-orcid"]');
+  assert.equal(node5En.querySelectorAll('tspan').length, 2);
+  assert.ok(node5En.textContent.includes('3 Software DOIs'));
+  assert.ok(node5En.textContent.includes('0009-0004-2394-2559'));
+
   const printSummaryEn = root.querySelector('.print-summary');
   assert.ok(printSummaryEn.textContent.includes('Three Research Applications · v1.0.0 Archived on Zenodo · Catalog 2026-12-12'));
   assert.ok(printSummaryEn.textContent.includes('119 tests · 6 refs'));
+  assert.ok(printSummaryEn.querySelector('[data-print-node="zenodo-orcid"]').textContent.includes('0009-0004-2394-2559'));
+  assert.equal(printSummaryEn.textContent.includes('0009-0004...'), false);
 });
 
 test('motionFx stays inactive under prefers-reduced-motion and cleans up transforms/frames on destroy', () => {
