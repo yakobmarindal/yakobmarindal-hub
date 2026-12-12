@@ -76,6 +76,23 @@ test('full UI mounts header, hero metrics, diagram, 3 project cards, citation st
   assert.equal(root.querySelector('[data-metric-id="active-ref-dois"]').textContent, '18');
   assert.equal(root.querySelector('[data-metric-id="runtime-deps"]').textContent, '0');
 
+  // Verify secondary strip renders 3 standalone cells with numeric value preceding label
+  const stripItemsId = root.querySelector('.secondary-metrics-strip').querySelectorAll('.strip-item');
+  assert.equal(stripItemsId.length, 3);
+  assert.deepEqual(
+    stripItemsId.map((item) => [
+      item.childNodes[0].className,
+      item.childNodes[0].textContent,
+      item.childNodes[1].className,
+      item.childNodes[1].textContent
+    ]),
+    [
+      ['strip-value', '24', 'strip-label', 'Referensi APA 7 Tercatat'],
+      ['strip-value', '18', 'strip-label', 'Referensi dengan DOI Aktif'],
+      ['strip-value', '0', 'strip-label', 'Dependensi Runtime Produksi']
+    ]
+  );
+
   // Verify SVG diagram uses local SVG namespace and 5 painter layers
   const svg = root.querySelector('.ecosystem-svg');
   assert.equal(svg.namespaceURI, 'http://www.w3.org/2000/svg');
@@ -128,6 +145,15 @@ test('theme toggle, language switcher, domain filter, and project cite action co
   assert.equal(controller.getState().language, 'en');
   assert.equal(doc.documentElement.getAttribute('lang'), 'en');
   assert.ok(root.querySelector('#citation-heading').textContent.includes('Citation Studio'));
+  const stripItemsEn = root.querySelector('.secondary-metrics-strip').querySelectorAll('.strip-item');
+  assert.deepEqual(
+    stripItemsEn.map((item) => [item.childNodes[0].textContent, item.childNodes[1].textContent]),
+    [
+      ['24', 'APA 7 References Recorded'],
+      ['18', 'References with Active DOIs'],
+      ['0', 'Production Runtime Dependencies']
+    ]
+  );
 
   // Filter projects to self-regulation
   root.querySelector('[data-domain-filter="self-regulation"]').click();

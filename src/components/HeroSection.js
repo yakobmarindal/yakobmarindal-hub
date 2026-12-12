@@ -138,6 +138,24 @@ export function renderHeroSection({ doc, state }) {
     )
   );
 
+  const secondaryStripItems = [
+    {
+      metricId: 'apa7-refs',
+      value: String(metrics.apa7References),
+      label: t(lang, 'metrics.apa7RefsLabel')
+    },
+    {
+      metricId: 'active-ref-dois',
+      value: String(metrics.activeDoiReferences),
+      label: t(lang, 'metrics.activeRefDoisLabel')
+    },
+    {
+      metricId: 'runtime-deps',
+      value: String(metrics.runtimeDependencies),
+      label: t(lang, 'metrics.runtimeDepsLabel')
+    }
+  ];
+
   const secondaryStrip = el(
     doc,
     'div',
@@ -145,38 +163,18 @@ export function renderHeroSection({ doc, state }) {
       className: 'secondary-metrics-strip',
       attrs: { 'aria-label': t(lang, 'metrics.secondaryStripTitle') }
     },
-    el(
-      doc,
-      'div',
-      { className: 'strip-item' },
-      el(doc, 'span', { className: 'strip-label', text: t(lang, 'metrics.apa7RefsLabel') }),
-      el(doc, 'span', {
-        className: 'strip-value',
-        text: String(metrics.apa7References),
-        dataset: { metricId: 'apa7-refs' }
-      })
-    ),
-    el(
-      doc,
-      'div',
-      { className: 'strip-item' },
-      el(doc, 'span', { className: 'strip-label', text: t(lang, 'metrics.activeRefDoisLabel') }),
-      el(doc, 'span', {
-        className: 'strip-value',
-        text: String(metrics.activeDoiReferences),
-        dataset: { metricId: 'active-ref-dois' }
-      })
-    ),
-    el(
-      doc,
-      'div',
-      { className: 'strip-item' },
-      el(doc, 'span', { className: 'strip-label', text: t(lang, 'metrics.runtimeDepsLabel') }),
-      el(doc, 'span', {
-        className: 'strip-value',
-        text: String(metrics.runtimeDependencies),
-        dataset: { metricId: 'runtime-deps' }
-      })
+    secondaryStripItems.map((item) =>
+      el(
+        doc,
+        'div',
+        { className: 'strip-item' },
+        el(doc, 'span', {
+          className: 'strip-value',
+          text: item.value,
+          dataset: { metricId: item.metricId }
+        }),
+        el(doc, 'span', { className: 'strip-label', text: item.label })
+      )
     )
   );
 

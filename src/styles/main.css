@@ -447,29 +447,37 @@ textarea {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--space-4);
-  padding: 0.9rem 1.25rem;
-  background: var(--bg-elevated);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-md);
 }
 
 .strip-item {
   display: flex;
   align-items: baseline;
-  justify-content: space-between;
-  gap: 0.75rem;
-}
-
-.strip-label {
-  font-size: 0.85rem;
-  color: var(--text-secondary);
+  justify-content: flex-start;
+  gap: 0.5rem;
+  min-width: 0;
+  padding: 0.85rem 1.05rem;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
 }
 
 .strip-value {
   font-family: var(--font-mono);
-  font-size: 1.05rem;
+  font-size: 1.35rem;
   font-weight: 700;
-  color: var(--text-primary);
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent-primary);
+  flex-shrink: 0;
+}
+
+.strip-label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--text-secondary);
+  min-width: 0;
+  overflow-wrap: break-word;
 }
 
 /* Ecosystem Diagram */
@@ -1066,7 +1074,11 @@ textarea {
   }
 
   .secondary-metrics-strip {
-    grid-template-columns: 1fr;
+    gap: var(--space-3);
+  }
+
+  .strip-item {
+    padding: 0.75rem 0.85rem;
   }
 
   .project-card,
@@ -1079,6 +1091,12 @@ textarea {
   }
 
   .evidence-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .secondary-metrics-strip {
     grid-template-columns: 1fr;
   }
 }
@@ -1125,7 +1143,7 @@ textarea {
 @media print {
   @page {
     size: A4 portrait;
-    margin: 9mm 10mm;
+    margin: 0;
   }
 
   html,
@@ -1134,6 +1152,7 @@ textarea {
     color: #0F172A !important;
     font-size: 9pt;
     line-height: 1.32;
+    min-height: auto;
     margin: 0;
     padding: 0;
   }
@@ -1151,6 +1170,8 @@ textarea {
   .print-summary {
     display: block !important;
     width: 100%;
+    padding: 9mm 10mm;
+    box-sizing: border-box;
     color: #0F172A;
     background: #FFFFFF;
   }

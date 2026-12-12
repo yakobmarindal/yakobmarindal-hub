@@ -99,4 +99,10 @@ test('t() interpolates parameters and keeps canonical URLs/DOIs untouched', () =
     t('en', 'ledger.roadmapStages').map((s) => s.status),
     ['completed', 'completed', 'planned', 'planned']
   );
+  assert.equal(t('id', 'metrics.apa7RefsLabel'), 'Referensi APA 7 Tercatat');
+  assert.equal(t('id', 'metrics.activeRefDoisLabel'), 'Referensi dengan DOI Aktif');
+  assert.equal(t('id', 'metrics.runtimeDepsLabel'), 'Dependensi Runtime Produksi');
+  assert.equal(t('en', 'metrics.apa7RefsLabel'), 'APA 7 References Recorded');
+  assert.equal(t('en', 'metrics.activeRefDoisLabel'), 'References with Active DOIs');
+  assert.equal(t('en', 'metrics.runtimeDepsLabel'), 'Production Runtime Dependencies');
 });

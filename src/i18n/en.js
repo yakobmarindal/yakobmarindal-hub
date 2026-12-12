@@ -54,7 +54,7 @@ export const EN_DICTIONARY = deepFreeze({
     trackersLabel: 'Configured Tracking Services',
     trackersNote: 'Backed by backend-free architecture & privacy audit',
     secondaryStripTitle: 'Catalog Literature & Dependency Breakdown',
-    apa7RefsLabel: 'Recorded APA 7 References',
+    apa7RefsLabel: 'APA 7 References Recorded',
     activeRefDoisLabel: 'References with Active DOIs',
     runtimeDepsLabel: 'Production Runtime Dependencies'
   },
